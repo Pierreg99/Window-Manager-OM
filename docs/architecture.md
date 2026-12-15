@@ -6,3 +6,6 @@ Wayland candidate: Rust + Smithay (https://github.com/Smithay/smithay), with nes
 Proposed boundary: layout policy and window lifecycle model independent of native backends; versioned IPC over a private Unix socket; shell components as separate clients. No privileged daemon, automatic session replacement, remote command execution or screen capture by default.
 
 DE: Aktuell ist ausschließlich der X11-Prototyp vorhanden. Vollständige ICCCM/EWMH-Konformität, Fokusverwaltung, bestehende Fenster beim Start, Bildschirmwechsel, RandR, Eingabegeräte und barrierefreie Bedienung fehlen. Test nur im isolierten X-Server.
+
+## Wave 02
+Pure C layout API in src/layout.h separates geometry from Xlib. Floating preserves geometry, monocle overlaps windows (no focus/stack controller yet), and profiles select initial layout only. X11 adopts existing viewable non-override windows. Optional libwayland transport probe proves only server creation, private socket, sync and shutdown when tested. It exports no compositor globals, does not render, and is not a production backend. The Rust/Smithay versus wlroots choice remains open. DESTDIR staging is not distro packaging.
