@@ -1,0 +1,25 @@
+name: X11 foundation
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: wm-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends build-essential pkg-config libx11-dev xvfb x11-utils libwayland-dev
+      - run: make test
+      - run: make test-wayland
+      - name: Verify staged installation (no system writes)
+        run: |
+          stage=$(mktemp -d)
+          make stage DESTDIR="$stage"
+          "$stage/usr/bin/omega-wm" --version
+          test -f "$stage/usr/share/doc/omega-wm/README.md"
+          rm -rf "$stage"
