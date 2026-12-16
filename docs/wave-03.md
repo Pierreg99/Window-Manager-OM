@@ -13,3 +13,6 @@ New tests NOT_RUN at authoring; confirm exact new commit in CI. The test checks 
 This is partial ICCCM/EWMH: no WM selection ownership, WM_STATE, complete timestamps/focus negotiation, size-hint constraints, workspace protocol, dynamic keymap refresh, client-list stacking, or cleanup on normal session exit. Full production acceptance remains open. Tiling-to-floating does not restore prior geometry. No Wayland compositor change. 
 ## Rollback
 Close the draft PR or revert its commit; main is unchanged by this wave. Test in nested X only.
+
+## Follow-up and evidence
+The original Wave 03 input regression passed in run 49736661333 at bd0be22f8c6cea8dda961842d6373b0790b8660f. Source review showed programmatic focus could send CurrentTime to WM_TAKE_FOCUS clients; the follow-up requests an X server PropertyNotify timestamp instead. The direct protocol fixture checks nonzero timestamp, client-managed input focus, actual click delivery and survival of Alt+F4 without WM_DELETE_WINDOW. New test execution remains pending at authoring. No full ICCCM/EWMH compliance claim; dynamic keymap, timestamp policy for external activation, workspaces, stacking metadata and exit cleanup remain open.

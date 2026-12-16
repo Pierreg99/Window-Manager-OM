@@ -11,11 +11,15 @@ build/omega-wm: src/main.c src/layout.c src/layout.h
 build/layout-test: tests/layout.c src/layout.c src/layout.h
 	mkdir -p build
 	$(CC) $(CFLAGS) $(WARN) tests/layout.c src/layout.c -o $@
-test: all build/layout-test
+build/protocol-client: tests/protocol-client.c
+	mkdir -p build
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(WARN) $< -o $@ $(LDLIBS)
+test: all build/layout-test build/protocol-client
 	./build/layout-test
 	sh tests/x11-smoke.sh
 	sh tests/x11-modes.sh
 	sh tests/x11-input.sh
+	sh tests/x11-protocol.sh
 build/omega-wayland-probe: src/wayland-probe.c
 	mkdir -p build
 	$(CC) $(CFLAGS) $(WARN) $< -o $@ $$(pkg-config --cflags --libs wayland-server)

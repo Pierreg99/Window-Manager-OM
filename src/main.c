@@ -14,7 +14,7 @@ static size_t count;
 static int claim_error;
 static enum wm_layout layout = WM_HORIZONTAL;
 static Window active, support;
-static Atom protocols, take_focus, delete_window;
+static Atom protocols, take_focus, delete_window, timestamp_atom;
 static Atom net_supported, net_check, net_name, utf8, net_clients, net_active;
 static unsigned lock_masks[4];
 static struct {
@@ -57,6 +57,23 @@ static void publish_clients(void) {
     XChangeProperty(display, root, net_clients, XA_WINDOW, 32, PropModeReplace,
                     (unsigned char *)clients, (int)count);
 }
+/* ICCCM WM_TAKE_FOCUS needs a real X server timestamp, not CurrentTime.
+ * Select PropertyNotify only on our private support window; leave other
+ * queued events untouched. */
+static Bool timestamp_event(Display *d, XEvent *e, XPointer arg) {
+    (void)d; (void)arg;
+    return e->type == PropertyNotify && e->xproperty.window == support &&
+           e->xproperty.atom == timestamp_atom &&
+           e->xproperty.state == PropertyNewValue && !e->xproperty.send_event;
+}
+static Time server_time(void) {
+    unsigned char value = 0;
+    XEvent event;
+    XChangeProperty(display, support, timestamp_atom, XA_INTEGER, 8,
+                    PropModeReplace, &value, 1);
+    XIfEvent(display, &event, timestamp_event, NULL);
+    return event.xproperty.time;
+}
 static void focus(Window w, Time time) {
     if (w != None && index_of(w) == count) return;
     if (w != None) {
@@ -65,6 +82,7 @@ static void focus(Window w, Time time) {
         XWMHints *hints = XGetWMHints(display, w);
         int accepts_input = !hints || !(hints->flags & InputHint) || hints->input;
         if (hints) XFree(hints);
+        if (time == CurrentTime) time = server_time();
         if (accepts_input) XSetInputFocus(display, w, RevertToPointerRoot, time);
         else XSetInputFocus(display, PointerRoot, RevertToPointerRoot, time);
         if (supports_protocol(w, take_focus)) send_protocol(w, take_focus, time);
@@ -85,6 +103,8 @@ static void init_atoms(void) {
     net_clients = XInternAtom(display, "_NET_CLIENT_LIST", False);
     net_active = XInternAtom(display, "_NET_ACTIVE_WINDOW", False);
     support = XCreateSimpleWindow(display, root, 0, 0, 1, 1, 0, 0, 0);
+    timestamp_atom = XInternAtom(display, "_OMEGA_TIMESTAMP", False);
+    XSelectInput(display, support, PropertyChangeMask);
     Atom atoms[] = {net_supported, net_check, net_name, net_clients, net_active};
     XChangeProperty(display, root, net_supported, XA_ATOM, 32, PropModeReplace,
                     (unsigned char *)atoms, (int)(sizeof atoms / sizeof atoms[0]));

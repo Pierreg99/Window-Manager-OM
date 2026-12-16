@@ -23,11 +23,11 @@ V = verified baseline evidence; I = implemented or partial, pending acceptance; 
 |---|---|---|
 | 011 | Adopt existing clients | V |
 | 012 | CLI option validation | V |
-| 013 | Focus model | I |
-| 014 | Click-to-focus | I |
-| 015 | Keyboard shortcuts | I |
-| 016 | Interactive floating move | I |
-| 017 | Interactive floating resize | I |
+| 013 | Focus model | V |
+| 014 | Click-to-focus | V |
+| 015 | Keyboard shortcuts | V |
+| 016 | Interactive floating move | V |
+| 017 | Interactive floating resize | V |
 | 018 | ICCCM WM_PROTOCOLS | I |
 | 019 | EWMH supported atoms | I |
 | 020 | Workspace switching | O |
@@ -152,6 +152,6 @@ V = verified baseline evidence; I = implemented or partial, pending acceptance; 
 | 099 | Release signing | O |
 | 100 | Independent acceptance | O |
 
-Totals: 20 V, 12 I, 68 O. Evidence: [ledger](evidence.md).
+Totals: 25 V, 7 I, 68 O. Evidence: [ledger](evidence.md).
 
-V refers to the scoped Wave 01/02 feature receipts, not release acceptance. Wave 03 input/ICCCM/EWMH remains I pending tests and protocol coverage.
+V refers to scoped Wave 01–03 feature receipts, not release acceptance or new-HEAD regression proof. ICCCM/EWMH remain partial (I); see evidence ledger.
