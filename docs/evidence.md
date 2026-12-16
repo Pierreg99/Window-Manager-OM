@@ -1,6 +1,9 @@
 # Evidence ledger
 - Baseline: 92e20e2939c9c1ffd72d831a47d0ff75e404d647 (README-only).
 - Wave 01 commit 79373a9d8bb73542385fa48eed094a518fb76116: [CI run 49444301435](https://github.com/Pierreg99/Window-Manager-OM/actions/runs/49444301435), job 152201346224, completed success. Actual log includes C11 -Werror build and PASS: version, exclusive ownership, two-window tiling, removal/reflow.
-- Wave 02: layout policy, CLI profiles, X11 adoption and modes, optional Wayland transport probe, stage target, new tests authored. This commit's tests and CI are NOT_RUN until a separate receipt is observed.
+- Wave 02 commit 39ff2f23fd9b6216ae75c1e130291032bf37db01: [CI run 49445048163](https://github.com/Pierreg99/Window-Manager-OM/actions/runs/49445048163), job 152203924648, completed success. Logs explicitly show 19 layout/profile assertions, original X11 regression, CLI validation/override, adoption, vertical, monocle, floating, Wayland socket and sync roundtrip (transport only), staged binary version and README test. No repairs required. PR #1 was already merged when Wave 03 started; main ed4035a24b0467c835ae506967c1d048aa2b442e has the same tree.
 - Wayland surface/compositor, native GPU, input, production session and distro packages remain open.
-- No merge, release or desktop replacement.
+- Wave 03: new input/interoperability tests authored; NOT_RUN at authoring. See [Wave 03 contract](wave-03.md). No merge, release or desktop replacement performed by this wave.
+
+- Wave 03 base bd0be22f8c6cea8dda961842d6373b0790b8660f: [CI run 49736661333](https://github.com/Pierreg99/Window-Manager-OM/actions/runs/49736661333), job 153215276537, completed success. Actual logs show 19 layout/profile assertions, original and modes X11 regression, focus, click replay path, Alt-Tab, move, resize, layout shortcuts, EWMH properties, WM_DELETE_WINDOW, focus fallback, Wayland transport and staged install. Existing draft PR #2 reused, not duplicated. 
+- Wave 03 follow-up: replace CurrentTime for programmatic client focus with a server timestamp; add direct TAKE_FOCUS-only client, actual click receipt and no-forced-close regression. New commit tests NOT_RUN at authoring. Previous green run is not proof of this revision.
