@@ -11,33 +11,33 @@ V = verified baseline evidence; I = implemented or partial, pending acceptance; 
 | 003 | Exclusive X11 ownership | V |
 | 004 | Map and tile | V |
 | 005 | Destroy/unmap reflow | V |
-| 006 | Layout policy API | I |
-| 007 | Horizontal remainder coverage | I |
-| 008 | Vertical tiling | I |
-| 009 | Monocle layout | I |
-| 010 | Floating mode | I |
+| 006 | Layout policy API | V |
+| 007 | Horizontal remainder coverage | V |
+| 008 | Vertical tiling | V |
+| 009 | Monocle layout | V |
+| 010 | Floating mode | V |
 
 ## X11 lifecycle
 
 | ID | Task | State |
 |---|---|---|
-| 011 | Adopt existing clients | I |
-| 012 | CLI option validation | I |
-| 013 | Focus model | O |
-| 014 | Click-to-focus | O |
-| 015 | Keyboard shortcuts | O |
-| 016 | Interactive floating move | O |
-| 017 | Interactive floating resize | O |
-| 018 | ICCCM WM_PROTOCOLS | O |
-| 019 | EWMH supported atoms | O |
+| 011 | Adopt existing clients | V |
+| 012 | CLI option validation | V |
+| 013 | Focus model | I |
+| 014 | Click-to-focus | I |
+| 015 | Keyboard shortcuts | I |
+| 016 | Interactive floating move | I |
+| 017 | Interactive floating resize | I |
+| 018 | ICCCM WM_PROTOCOLS | I |
+| 019 | EWMH supported atoms | I |
 | 020 | Workspace switching | O |
 
 ## Wayland
 
 | ID | Task | State |
 |---|---|---|
-| 021 | Local server socket | I |
-| 022 | Sync roundtrip | I |
+| 021 | Local server socket | V |
+| 022 | Sync roundtrip | V |
 | 023 | Backend dependency ADR | O |
 | 024 | wl_compositor global | O |
 | 025 | wl_surface commit | O |
@@ -81,11 +81,11 @@ V = verified baseline evidence; I = implemented or partial, pending acceptance; 
 
 | ID | Task | State |
 |---|---|---|
-| 051 | Lite profile | I |
-| 052 | Desktop profile | I |
-| 053 | Gaming profile | I |
-| 054 | Developer profile | I |
-| 055 | Ultra profile | I |
+| 051 | Lite profile | V |
+| 052 | Desktop profile | V |
+| 053 | Gaming profile | V |
+| 054 | Developer profile | V |
+| 055 | Ultra profile | V |
 | 056 | Animation timing | O |
 | 057 | GPU shaders | O |
 | 058 | VRR validation | O |
@@ -111,7 +111,7 @@ V = verified baseline evidence; I = implemented or partial, pending acceptance; 
 
 | ID | Task | State |
 |---|---|---|
-| 071 | DESTDIR staging | I |
+| 071 | DESTDIR staging | V |
 | 072 | DEB build | O |
 | 073 | Debian VM install | O |
 | 074 | Ubuntu VM install | O |
@@ -152,4 +152,6 @@ V = verified baseline evidence; I = implemented or partial, pending acceptance; 
 | 099 | Release signing | O |
 | 100 | Independent acceptance | O |
 
-Totals: 5 V, 20 I, 75 O. Evidence: [ledger](evidence.md).
+Totals: 20 V, 12 I, 68 O. Evidence: [ledger](evidence.md).
+
+V refers to the scoped Wave 01/02 feature receipts, not release acceptance. Wave 03 input/ICCCM/EWMH remains I pending tests and protocol coverage.

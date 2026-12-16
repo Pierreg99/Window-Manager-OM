@@ -15,6 +15,7 @@ test: all build/layout-test
 	./build/layout-test
 	sh tests/x11-smoke.sh
 	sh tests/x11-modes.sh
+	sh tests/x11-input.sh
 build/omega-wayland-probe: src/wayland-probe.c
 	mkdir -p build
 	$(CC) $(CFLAGS) $(WARN) $< -o $@ $$(pkg-config --cflags --libs wayland-server)
